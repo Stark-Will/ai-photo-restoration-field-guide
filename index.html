@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>2026 Online AI Photo Restoration &amp; Editing Field Guide</title>
+<meta name="description" content="Practical 2026 open field guide (CC BY 4.0) covering browser workflows for AI photo humanizing, colorization, scribble &amp; emoji removal, uncropping, and video stylization." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://stark-will.github.io/ai-photo-restoration-field-guide/" />
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #18181b;
+    line-height: 1.52;
+    font-size: 10.2pt;
+    margin: 0;
+  }
+  .page-break { page-break-before: always; }
+  .hero {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 65%, #374151 100%);
+    color: #ffffff;
+    padding: 24px 26px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    border-left: 6px solid #facc15;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(250, 204, 21, 0.18);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 20pt;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0;
+    color: #d1d5db;
+    font-size: 10.5pt;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.8pt;
+    color: #52525b;
+    border-bottom: 1px solid #e4e4e7;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #111827;
+    margin: 16px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #facc15;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #1f2937;
+    margin: 12px 0 4px 0;
+  }
+  p { margin: 0 0 8px 0; }
+  a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9pt;
+  }
+  th, td {
+    border: 1px solid #e4e4e7;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f4f4f5;
+    color: #111827;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0;
+  }
+  .card {
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: #ffffff;
+  }
+  .card-title {
+    font-weight: 700;
+    color: #111827;
+    font-size: 10.2pt;
+    margin-bottom: 4px;
+  }
+  .callout {
+    background: #fefce8;
+    border-left: 4px solid #eab308;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+  }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  .footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #e4e4e7;
+    font-size: 8.4pt;
+    color: #71717a;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="hero">
+  <div class="badge">Open Field Guide · Edition 2026 · CC BY 4.0</div>
+  <h1>Online AI Photo Restoration &amp; Editing Field Guide</h1>
+  <p>Practical browser-based workflows for humanizing synthetic imagery, restoring vintage photos, removing artifacts, combining scenes, and expanding aspect ratios without heavy desktop suites.</p>
+</div>
+
+<div class="meta-bar">
+  <span><strong>Prepared by:</strong> Banana Pro AI Editorial Research (<a href="https://bananaproai.app/">bananaproai.app</a>)</span>
+  <span><strong>Published:</strong> December 2026</span>
+  <span><strong>License:</strong> Creative Commons Attribution 4.0</span>
+</div>
+
+<h2>1. Executive Overview: The Shift to Task-Specific Browser Workflows</h2>
+<p>Modern visual creators, archivists, e-commerce teams, and social editors frequently face targeted single-problem tasks—such as removing synthetic "plastic" skin gloss from AI portraits, erasing overlaid stickers or pen scribbles from shared photos, colorizing monochrome family prints, or extending a vertical portrait into a 16:9 banner. Historically, these operations required multi-layer masking in heavy desktop software. Today, specialized browser-based generative editors pair cleanly with open desktop/web utilities (such as <a href="https://www.gimp.org/">GIMP</a>, <a href="https://www.photopea.com/">Photopea</a>, and <a href="https://squoosh.app/">Squoosh</a>) to cut turnaround time from 30 minutes to under 60 seconds.</p>
+
+<h2>2. Quick-Reference Problem-to-Tool Decision Matrix</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%">Editing Problem</th>
+      <th style="width:28%">Primary Goal</th>
+      <th style="width:28%">Recommended Browser Tool</th>
+      <th style="width:20%">Best Follow-Up</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AI portrait looks glossy / waxy</td>
+      <td>Restore natural skin pores, micro-grain, realistic lighting</td>
+      <td><a href="https://bananaproai.app/ai-image-humanizer">AI Image Humanizer</a></td>
+      <td>Export &amp; compress in <a href="https://squoosh.app/">Squoosh</a></td>
+    </tr>
+    <tr>
+      <td>Merge 2–3 photos into one scene</td>
+      <td>Match shadows, perspective &amp; color temperature naturally</td>
+      <td><a href="https://bananaproai.app/ai-image-combiner">AI Image Combiner</a></td>
+      <td>Fine crop in <a href="https://www.photopea.com/">Photopea</a></td>
+    </tr>
+    <tr>
+      <td>Pen marks, doodles or highlighter</td>
+      <td>Erase strokes &amp; reconstruct covered textures cleanly</td>
+      <td><a href="https://bananaproai.app/remove-scribbles-from-photo">AI Scribble Remover</a></td>
+      <td>Inspect 100% zoom edges</td>
+    </tr>
+    <tr>
+      <td>Emojis or social stickers on photo</td>
+      <td>Remove overlays &amp; inpaint occluded facial/background detail</td>
+      <td><a href="https://bananaproai.app/remove-emoji-from-photo">AI Emoji Remover</a></td>
+      <td>Verify lighting consistency</td>
+    </tr>
+    <tr>
+      <td>Rigid portrait posture / angle</td>
+      <td>Adjust body pose while preserving identity &amp; outfit</td>
+      <td><a href="https://bananaproai.app/ai-pose-changer">AI Pose Changer</a></td>
+      <td>Check hand &amp; collar seams</td>
+    </tr>
+    <tr>
+      <td>Black-and-white / sepia archive</td>
+      <td>Apply historically plausible skin, fabric &amp; sky tones</td>
+      <td><a href="https://bananaproai.app/image-colorizer">AI Photo Colorizer</a></td>
+      <td>Tone curve in <a href="https://www.gimp.org/">GIMP</a></td>
+    </tr>
+    <tr>
+      <td>Heavy social filter / green cast</td>
+      <td>Strip color cast &amp; recover balanced neutral white balance</td>
+      <td><a href="https://bananaproai.app/remove-filter-from-photo">AI Photo Filter Remover</a></td>
+      <td>Check neutral grays</td>
+    </tr>
+    <tr>
+      <td>Tight crop needs 16:9 or 4:5</td>
+      <td>Outpaint borders seamlessly without stretching subject</td>
+      <td><a href="https://bananaproai.app/uncrop">AI Image Uncrop</a></td>
+      <td>Verify horizon alignment</td>
+    </tr>
+    <tr>
+      <td>Text-accurate photoreal generation</td>
+      <td>Generate &amp; iteratively edit crisp commercial visuals</td>
+      <td><a href="https://bananaproai.app/models/nano-banana-3">Nano Banana 3 Workspace</a></td>
+      <td>Check legible typography</td>
+    </tr>
+    <tr>
+      <td>Stylize short live-action clip</td>
+      <td>Convert real motion footage into fluid anime animation</td>
+      <td><a href="https://bananaproai.app/video-to-anime">AI Video to Anime</a></td>
+      <td>Review frame stability</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Workflow Principle:</strong> Always run <em>restoration and cleanup</em> (scribble removal, filter removal, colorization) <strong>before</strong> running <em>aspect-ratio expansion</em> (uncrop) or final web compression. Doing cleanup first prevents generative outpainting from propagating artifacts into extended borders.
+</div>
+
+<!-- PAGE 2 -->
+<div class="page-break"></div>
+<h2>3. Core Restoration &amp; Realism Workflows</h2>
+<p>When working with either vintage archival photography or modern AI-generated drafts, visual credibility depends on three physical cues: realistic micro-texture, neutral white balance, and physically coherent shadow direction.</p>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-title">A. Removing "AI Plastic" Look (Humanizing)</div>
+    <p>Diffusion portraits often suffer from over-smoothed skin, symmetrical specular highlights, and overly saturated contrast. Using <a href="https://bananaproai.app/ai-image-humanizer">Banana Pro AI Image Humanizer</a> restores subtle camera sensor grain, natural pore variation, and softer falloff across cheek and forehead planes.</p>
+    <ul>
+      <li><strong>Input tip:</strong> Start with the highest-resolution unsharpened render available.</li>
+      <li><strong>QA check:</strong> Zoom to 150% around eyelashes, jawline, and hair strands to confirm realistic optical softness.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">B. Historical Black-and-White Colorization</div>
+    <p>Archival family scans frequently carry faded midtones and dust speckles. <a href="https://bananaproai.app/image-colorizer">AI Photo Colorizer</a> infers natural skin undertones, foliage greens, and fabric hues while preserving original luminance detail.</p>
+    <ul>
+      <li><strong>Input tip:</strong> Scan prints flat without glass glare at ≥300 DPI before uploading.</li>
+      <li><strong>QA check:</strong> Confirm jewelry, eyes, and background walls avoid oversaturated neon tinting.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">C. Stripping Harsh Social Filters &amp; Color Casts</div>
+    <p>Heavy social presets (orange-teal LUTs, green/matcha casts, vintage washouts) crush subtle skin and sky tones. <a href="https://bananaproai.app/remove-filter-from-photo">AI Photo Filter Remover</a> reverses stylized grading back toward balanced daylight exposure.</p>
+    <ul>
+      <li><strong>Use cases:</strong> Recovering natural tones from screenshots, social re-shares, or mixed-LED indoor lighting.</li>
+      <li><strong>QA check:</strong> Inspect white shirts, sclera (eye whites), and concrete surfaces for neutral gray balance.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">D. Multi-Photo Scene Composition</div>
+    <p>Manual compositing typically fails at ambient light matching and contact shadows. <a href="https://bananaproai.app/ai-image-combiner">AI Image Combiner</a> merges 2 to 3 separate reference photos—such as product + lifestyle environment, or two individual portraits—into one unified frame with matched perspective.</p>
+    <ul>
+      <li><strong>Input tip:</strong> Pick source photos with roughly compatible camera elevation (eye-level with eye-level).</li>
+      <li><strong>QA check:</strong> Verify ground contact shadows point in a single consistent direction.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4. Recommended Pre-Upload &amp; Post-Export Quality Checklist</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%">Stage</th>
+      <th style="width:44%">Verification Step</th>
+      <th style="width:34%">Why It Matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Source Prep</strong></td>
+      <td>Use PNG or high-quality JPEG (≥1024px short edge); avoid double-compressed messaging thumbnails.</td>
+      <td>Preserves fine edge frequency so inpainting models match surrounding grain accurately.</td>
+    </tr>
+    <tr>
+      <td><strong>2. Artifact Cleanup</strong></td>
+      <td>Mask slightly (3–6px) beyond pen strokes, stickers, or text edges.</td>
+      <td>Eliminates colored "halo" fringes left behind by tight masks.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Geometry Check</strong></td>
+      <td>Verify straight lines (doorframes, horizons, glasses) after uncrop or pose adjustment.</td>
+      <td>Human eyes detect bent architectural verticals faster than subtle texture flaws.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Delivery Export</strong></td>
+      <td>Convert web assets to WebP/AVIF via <a href="https://squoosh.app/">Squoosh</a> or archive lossless PNG in <a href="https://www.gimp.org/">GIMP</a>.</td>
+      <td>Cuts page payload 60–75% without re-introducing JPEG mosquito noise.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- PAGE 3 -->
+<div class="page-break"></div>
+<h2>5. Precision Cleanup, Framing &amp; Stylization Workflows</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-title">E. Removing Scribbles, Pen Marks &amp; Highlighter</div>
+    <p>Scanned study notes, marked-up real estate photos, and annotated screenshots often hide important visual details beneath ink strokes. <a href="https://bananaproai.app/remove-scribbles-from-photo">AI Scribble Remover</a> isolates strokes and reconstructs underlying fabric, paper, or facial detail without smudging.</p>
+    <ul>
+      <li><strong>Best practice:</strong> Brush cleanly across the entire stroke plus a thin 4px margin so colored ink anti-aliasing disappears completely.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">F. Removing Emojis &amp; Social Stickers</div>
+    <p>Shared social photos frequently include overlaid emojis, reaction badges, or timestamp stickers. <a href="https://bananaproai.app/remove-emoji-from-photo">AI Emoji Remover</a> detects opaque graphic overlays and inpaints coherent natural background or attire textures.</p>
+    <ul>
+      <li><strong>Best practice:</strong> For large stickers covering complex backgrounds, run one clean pass first, then inspect edges before resizing.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">G. Seamless Uncrop &amp; Aspect-Ratio Outpainting</div>
+    <p>Repurposing a 9:16 mobile vertical shot into a 16:9 YouTube thumbnail or 4:5 editorial hero no longer requires awkward blurred sidebars. <a href="https://bananaproai.app/uncrop">AI Image Uncrop</a> generates matching environmental context outward from the original borders.</p>
+    <ul>
+      <li><strong>Best practice:</strong> Expand in moderate increments (e.g., 1:1 → 16:9) rather than extreme 5× pan expansions in a single pass.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">H. Identity-Preserving AI Pose Adjustment</div>
+    <p>E-commerce lookbooks and character concept sheets often need varied angles from a single hero portrait. <a href="https://bananaproai.app/ai-pose-changer">AI Pose Changer</a> modifies head tilt and body posture while locking facial likeness, wardrobe colors, and studio lighting.</p>
+    <ul>
+      <li><strong>Best practice:</strong> Clear, evenly lit front or 3/4 portraits yield the strongest identity retention across pose shifts.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>I. Next-Generation Editing &amp; Motion Stylization</h3>
+<ul>
+  <li><strong>High-Precision Generation &amp; Text Rendering (<a href="https://bananaproai.app/models/nano-banana-3">Nano Banana 3</a>):</strong> Ideal for marketing mockups, multi-image reference consistency, and posters where legible embedded typography and crisp photographic lighting are mandatory.</li>
+  <li><strong>Live-Action to Anime Stylization (<a href="https://bananaproai.app/video-to-anime">AI Video to Anime</a>):</strong> Transforms short real-world video clips into stylized anime animations while maintaining temporal motion continuity. For cleanest results, feed clips with clear foreground-background separation and steady shutter speed (avoid heavy motion blur).</li>
+</ul>
+
+<div class="callout">
+  <strong>Ethical &amp; Archival Note:</strong> When publishing restored historical images or stylized derivative art in public archives or journalism, clearly label edited versions (e.g., "digitally colorized / restored from monochrome original") and preserve an untouched copy of the original file.
+</div>
+
+<!-- PAGE 4 -->
+<div class="page-break"></div>
+<h2>6. Complete Reference Directory of Open &amp; Browser Tools</h2>
+<p>All tools cited in this guide are accessible directly via standard desktop or mobile web browsers (or free open-source desktop installs) with zero mandatory enterprise contracts.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:26%">Tool / Resource</th>
+      <th style="width:36%">Direct URL</th>
+      <th style="width:38%">Primary Role in Workflow</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>AI Image Humanizer</strong></td>
+      <td><a href="https://bananaproai.app/ai-image-humanizer">https://bananaproai.app/ai-image-humanizer</a></td>
+      <td>Remove synthetic AI gloss and restore realistic photographic skin/lighting texture</td>
+    </tr>
+    <tr>
+      <td><strong>AI Image Combiner</strong></td>
+      <td><a href="https://bananaproai.app/ai-image-combiner">https://bananaproai.app/ai-image-combiner</a></td>
+      <td>Blend 2–3 separate photos into one cohesive scene with matched lighting</td>
+    </tr>
+    <tr>
+      <td><strong>AI Scribble Remover</strong></td>
+      <td><a href="https://bananaproai.app/remove-scribbles-from-photo">https://bananaproai.app/remove-scribbles-from-photo</a></td>
+      <td>Erase pen marks, scribbles, and doodles cleanly with AI reconstruction</td>
+    </tr>
+    <tr>
+      <td><strong>AI Emoji Remover</strong></td>
+      <td><a href="https://bananaproai.app/remove-emoji-from-photo">https://bananaproai.app/remove-emoji-from-photo</a></td>
+      <td>Remove overlaid emojis and stickers from photos seamlessly</td>
+    </tr>
+    <tr>
+      <td><strong>AI Pose Changer</strong></td>
+      <td><a href="https://bananaproai.app/ai-pose-changer">https://bananaproai.app/ai-pose-changer</a></td>
+      <td>Adjust portrait &amp; character poses while preserving identity and outfit</td>
+    </tr>
+    <tr>
+      <td><strong>AI Photo Colorizer</strong></td>
+      <td><a href="https://bananaproai.app/image-colorizer">https://bananaproai.app/image-colorizer</a></td>
+      <td>Restore natural realistic color to black-and-white archival photos</td>
+    </tr>
+    <tr>
+      <td><strong>AI Photo Filter Remover</strong></td>
+      <td><a href="https://bananaproai.app/remove-filter-from-photo">https://bananaproai.app/remove-filter-from-photo</a></td>
+      <td>Strip heavy social filters and color casts to recover natural tones</td>
+    </tr>
+    <tr>
+      <td><strong>AI Image Uncrop</strong></td>
+      <td><a href="https://bananaproai.app/uncrop">https://bananaproai.app/uncrop</a></td>
+      <td>Extend cropped photo borders into new aspect ratios with outpainting</td>
+    </tr>
+    <tr>
+      <td><strong>Nano Banana 3 Model</strong></td>
+      <td><a href="https://bananaproai.app/models/nano-banana-3">https://bananaproai.app/models/nano-banana-3</a></td>
+      <td>Photorealistic AI generation, crisp text rendering, and precision editing</td>
+    </tr>
+    <tr>
+      <td><strong>AI Video to Anime</strong></td>
+      <td><a href="https://bananaproai.app/video-to-anime">https://bananaproai.app/video-to-anime</a></td>
+      <td>Convert real short video clips into smooth stylized anime animations</td>
+    </tr>
+    <tr>
+      <td><strong>GIMP (Open Source)</strong></td>
+      <td><a href="https://www.gimp.org/">https://www.gimp.org/</a></td>
+      <td>Free cross-platform desktop raster editor for color curves &amp; print prep</td>
+    </tr>
+    <tr>
+      <td><strong>Photopea</strong></td>
+      <td><a href="https://www.photopea.com/">https://www.photopea.com/</a></td>
+      <td>Free browser-based PSD/layer editor for typography and layout composition</td>
+    </tr>
+    <tr>
+      <td><strong>Squoosh</strong></td>
+      <td><a href="https://squoosh.app/">https://squoosh.app/</a></td>
+      <td>Open-source browser image compressor (WebP / AVIF / MozJPEG)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. Citation &amp; Contact</h2>
+<p><strong>Suggested Citation:</strong> Banana Pro AI Editorial Research (2026). <em>2026 Online AI Photo Restoration &amp; Editing Field Guide: Browser Workflows for Humanizing, Colorizing, Uncropping &amp; Artifact Removal.</em> Available at <a href="https://bananaproai.app/">https://bananaproai.app/</a> (CC BY 4.0).</p>
+<p><strong>Editorial Feedback &amp; Corrections:</strong> <a href="mailto:support@bananaproai.app">support@bananaproai.app</a></p>
+
+<div class="footer">
+  <span>2026 Online AI Photo Restoration &amp; Editing Field Guide</span>
+  <span>https://bananaproai.app/ · CC BY 4.0</span>
+</div>
+
+</body>
+</html>
