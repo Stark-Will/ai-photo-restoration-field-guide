@@ -1,0 +1,6 @@
+site_name: 2026 AI Photo Restoration & Editing Field Guide
+site_description: Practical browser workflows for AI photo restoration, colorization, artifact removal, and uncropping (CC BY 4.0).
+theme:
+  name: readthedocs
+nav:
+  - Field Guide: index.md
